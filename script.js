@@ -109,6 +109,33 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  /* ---------- News & updates rail: arrows + drag-to-scroll ---------- */
+  (function newsRail() {
+    const rail = document.querySelector('.news-rail');
+    if (!rail) return;
+    const prev = document.querySelector('.news-arrow.prev');
+    const next = document.querySelector('.news-arrow.next');
+    const step = () => { const c = rail.querySelector('.news-card'); return (c ? c.offsetWidth + 22 : 360); };
+    const update = () => {
+      const max = rail.scrollWidth - rail.clientWidth - 4;
+      if (prev) prev.hidden = rail.scrollLeft < 8;
+      if (next) next.hidden = rail.scrollLeft > max;
+    };
+    if (prev) prev.addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+    if (next) next.addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
+    rail.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
+    if (finePointer) {
+      let down = false, moved = false, sx = 0, sl = 0;
+      rail.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; down = true; moved = false; sx = e.clientX; sl = rail.scrollLeft; rail.classList.add('grabbing'); });
+      document.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 6) moved = true; rail.scrollLeft = sl - dx; });
+      document.addEventListener('pointerup', () => { down = false; rail.classList.remove('grabbing'); });
+      rail.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+    }
+  })();
+
   /* ============================================================
      HERO CANVAS: Golden Spiral (rotating particles) — tiny dots
      ============================================================ */
@@ -450,7 +477,7 @@ document.addEventListener('DOMContentLoaded', () => {
   })();
 
   /* ---------- Hero pointer parallax ---------- */
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
   if (!reduceMotion && finePointer) {
     const hero = document.querySelector('.home-page .hero');
     if (hero) {
@@ -484,29 +511,5 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ---------- News & updates rail: arrows + drag-to-scroll ---------- */
-  (function newsRail() {
-    const rail = document.querySelector('.news-rail');
-    if (!rail) return;
-    const prev = document.querySelector('.news-arrow.prev');
-    const next = document.querySelector('.news-arrow.next');
-    const step = () => { const c = rail.querySelector('.news-card'); return (c ? c.offsetWidth + 22 : 360); };
-    const update = () => {
-      const max = rail.scrollWidth - rail.clientWidth - 4;
-      if (prev) prev.hidden = rail.scrollLeft < 8;
-      if (next) next.hidden = rail.scrollLeft > max;
-    };
-    if (prev) prev.addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
-    if (next) next.addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
-    rail.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update, { passive: true });
-    update();
-    if (finePointer) {
-      let down = false, moved = false, sx = 0, sl = 0;
-      rail.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; down = true; moved = false; sx = e.clientX; sl = rail.scrollLeft; rail.classList.add('grabbing'); });
-      document.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 6) moved = true; rail.scrollLeft = sl - dx; });
-      document.addEventListener('pointerup', () => { down = false; rail.classList.remove('grabbing'); });
-      rail.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
-    }
-  })();
+
 });
