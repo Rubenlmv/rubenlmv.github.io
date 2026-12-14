@@ -364,3 +364,43 @@
   outline: 2px solid #a0aec0 !important;
   outline-offset: 2px !important;
 }
+/* ---------- Home name: solid dark text for readability ---------- */
+.home-page .hero h1 .gold-text {
+  background: none !important;
+  -webkit-text-fill-color: #2b1a12 !important;
+  color: #2b1a12 !important;
+  animation: none !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.35);
+}
+.home-page .hero .full-name {
+  color: #4a3228 !important;
+  font-weight: 500;
+}
+
+/* ---------- Headshot: portrait frame (to go back to the wide frame, delete this block) ---------- */
+.home-page .headshot-frame {
+  width: 340px !important;
+  max-width: 100% !important;
+  height: 425px !important;
+}
+@media (max-width: 900px) {
+  .home-page .headshot-frame {
+    width: 240px !important;
+    height: 300px !important;
+    margin: 0 auto !important;
+  }
+}
+
+/* ---------- Home: wider right column on large screens (delete this block to undo) ---------- */
+@media (min-width: 971px) {
+  .home-page .hero-grid {
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    gap: 72px !important;
+  }
+  .home-page .hero-details {
+    max-width: 640px;
+  }
+}
+
+/* ---------- Home: readable eyebrow line above the name ---------- */
+.home-page .hero .eyebrow { color: #4a3228 !important; font-weight: 600; }
