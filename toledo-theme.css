@@ -404,3 +404,31 @@
 
 /* ---------- Home: readable eyebrow line above the name ---------- */
 .home-page .hero .eyebrow { color: #4a3228 !important; font-weight: 600; }
+
+
+/* ---------- Profile buttons in the same font as the other buttons ---------- */
+.hero-social a {
+  font-family: var(--sans) !important;
+  font-size: .8rem !important;
+  letter-spacing: .01em;
+}
+
+/* ---------- Inner pages: more space between banner title and intro ---------- */
+.page-banner h1 { margin-bottom: 28px !important; }
+
+/* ---------- Inner pages: smaller, more elegant banner titles ---------- */
+.page-banner h1 { font-size: clamp(2.2rem, 4vw, 3.6rem) !important; line-height: 1.05 !important; }
+
+/* ---------- Paper status badges ---------- */
+.pub-status { margin: 0 6px 0 4px !important; padding: 2px 9px !important; font-size: .72rem !important; vertical-align: middle; }
+
+/* ---------- Balanced line breaks in headings ---------- */
+h1, h2, h3, .hero-role, .pub-title { text-wrap: balance; }
+
+/* ---------- Keyword band: static instead of scrolling (delete this block to restore the motion) ---------- */
+.marquee-track { animation: none !important; display: flex !important; flex-wrap: wrap; justify-content: center; width: 100%; }
+.marquee-track span:nth-child(n+7) { display: none !important; }
+.marquee-track span:nth-child(6)::after { display: none !important; }
+
+/* ---------- Remove the corner tag on the University of Toledo card (delete this block to restore it) ---------- */
+.affiliation-card:first-child::before { content: none !important; display: none !important; }
