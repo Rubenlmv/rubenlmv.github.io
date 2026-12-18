@@ -80,6 +80,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
       revealEls.forEach((el) => io.observe(el));
+      // Backup: never leave on-screen content hidden if the observer is slow or doesn't fire
+      const showInView = () => {
+        revealEls.forEach((el) => {
+          if (el.classList.contains('in')) return;
+          const b = el.getBoundingClientRect();
+          if (b.top < window.innerHeight && b.bottom > 0) el.classList.add('in');
+        });
+      };
+      requestAnimationFrame(showInView);
+      window.addEventListener('load', showInView);
+      window.addEventListener('scroll', showInView, { passive: true });
     }
   }
 

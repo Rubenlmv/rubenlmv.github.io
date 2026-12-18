@@ -432,3 +432,11 @@ h1, h2, h3, .hero-role, .pub-title { text-wrap: balance; }
 
 /* ---------- Remove the corner tag on the University of Toledo card (delete this block to restore it) ---------- */
 .affiliation-card:first-child::before { content: none !important; display: none !important; }
+
+/* ---------- MOBILE MENU PANEL: match the dark header (was template navy) ---------- */
+@media (max-width: 900px) {
+  .primary-nav {
+    background: rgba(10, 14, 20, 0.98) !important;
+    border-bottom: 1px solid rgba(216, 168, 0, 0.35) !important;
+  }
+}
