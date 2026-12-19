@@ -524,3 +524,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 });
+/* ---------- Email links: also copy the address (mailto does nothing without a mail app) ---------- */
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="mailto:"]');
+  if (!a) return;
+  const addr = a.getAttribute('href').replace('mailto:', '').split('?')[0];
+  const done = () => {
+    let t = document.querySelector('.copy-toast');
+    if (!t) { t = document.createElement('div'); t.className = 'copy-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = 'Email copied: ' + addr;
+    t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 3200);
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(addr).then(done, done);
+  } else {
+    const ta = document.createElement('textarea'); ta.value = addr; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove(); done();
+  }
+});
